@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lioryy — Minecraft Plugin Developer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Particle Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text" id="navName">Lioryy</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#minecraft" class="nav-link">MC Experience</a></li>
+      <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeToggle" title="Toggle Theme">☀</button>
+      <button class="btn-icon" id="editToggle" title="Edit Mode">✎</button>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar">
+    <button class="sidebar-close" id="sidebarClose">✕</button>
+    <ul class="sidebar-links">
+      <li><a href="#hero" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#minecraft" class="nav-link">MC Experience</a></li>
+      <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </aside>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-avatar-wrap">
+        <img class="hero-avatar" id="heroAvatar" src="https://mc-heads.net/avatar/Lioryy/128" alt="Avatar" />
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="hero-badge">⚡ Available for Projects</div>
+      <h1 class="hero-name" id="heroName">Lioryy</h1>
+      <h2 class="hero-title" id="heroTitle">Professional Minecraft Plugin Developer</h2>
+      <p class="hero-subtitle typing-text" id="heroSubtitle"></p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-num" data-target="50">0</span><span>+</span>
+          <span class="stat-label">Plugins Built</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="5">0</span><span>+</span>
+          <span class="stat-label">Years Coding</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="20">0</span><span>+</span>
+          <span class="stat-label">Servers Deployed</span>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">▼ Scroll Down</div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-tag">// ABOUT</span>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <img class="about-img" id="aboutAvatar" src="https://mc-heads.net/avatar/Lioryy/256" alt="Profile" />
+        <div class="about-img-glow"></div>
+      </div>
+      <div class="about-text-wrap">
+        <p class="about-text" id="aboutText">Hello, my name is Lioryy. I am a professional Minecraft plugin developer specialized in custom server systems, high-performance Minecraft plugins, gameplay mechanics, networking systems, and scalable multiplayer infrastructure. I focus on creating premium server experiences inspired by large Minecraft networks like Hypixel.</p>
+        <div class="about-tags">
+          <span class="tag">☕ Java Expert</span>
+          <span class="tag">🔌 Plugin Dev</span>
+          <span class="tag">🌐 Network Systems</span>
+          <span class="tag">⚡ Performance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="section alt-bg" id="skills">
+    <div class="section-header">
+      <span class="section-tag">// SKILLS</span>
+      <h2 class="section-title">Tech Stack</h2>
+    </div>
+    <div class="skills-grid" id="skillsGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section class="section" id="projects">
+    <div class="section-header">
+      <span class="section-tag">// PROJECTS</span>
+      <h2 class="section-title">Featured Projects</h2>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ===== MINECRAFT EXPERIENCE ===== -->
+  <section class="section alt-bg" id="minecraft">
+    <div class="section-header">
+      <span class="section-tag">// MINECRAFT</span>
+      <h2 class="section-title">Minecraft Experience</h2>
+    </div>
+    <div class="mc-grid" id="mcGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ===== HOBBIES SECTION ===== -->
+  <section class="section" id="hobbies">
+    <div class="section-header">
+      <span class="section-tag">// HOBBIES</span>
+      <h2 class="section-title">Hobbies & Interests</h2>
+    </div>
+    <div class="hobbies-wrap" id="hobbiesWrap">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section alt-bg" id="contact">
+    <div class="section-header">
+      <span class="section-tag">// CONTACT</span>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
+    <div class="contact-grid" id="contactGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo" id="footerName">Lioryy</span>
+      <span class="footer-sep">|</span>
+      <span class="footer-copy">Minecraft Plugin Developer</span>
+    </div>
+    <p class="footer-sub">Built with ❤ and Java</p>
+  </footer>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <div class="dashboard-overlay" id="dashboardOverlay"></div>
+  <div class="dashboard" id="dashboard">
+    <div class="dash-header">
+      <h2 class="dash-title">⚙ Admin Dashboard</h2>
+      <button class="dash-close" id="dashClose">✕</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="dash-tabs">
+      <button class="dash-tab active" data-tab="general">General</button>
+      <button class="dash-tab" data-tab="skills">Skills</button>
+      <button class="dash-tab" data-tab="projects">Projects</button>
+      <button class="dash-tab" data-tab="minecraft">MC Cards</button>
+      <button class="dash-tab" data-tab="hobbies">Hobbies</button>
+      <button class="dash-tab" data-tab="contact">Contact</button>
+      <button class="dash-tab" data-tab="theme">Theme</button>
+      <button class="dash-tab" data-tab="data">Data</button>
+    </div>
+
+    <div class="dash-body">
+
+      <!-- GENERAL TAB -->
+      <div class="dash-panel active" id="tab-general">
+        <label>Name</label>
+        <input type="text" id="d-name" placeholder="Your Name" />
+        <label>Title</label>
+        <input type="text" id="d-title" placeholder="Your Title" />
+        <label>Subtitle / Typing Text</label>
+        <textarea id="d-subtitle" rows="3" placeholder="Hero subtitle text"></textarea>
+        <label>About Text</label>
+        <textarea id="d-about" rows="5" placeholder="About me paragraph"></textarea>
+        <label>Profile Image URL</label>
+        <input type="text" id="d-avatar" placeholder="https://..." />
+        <label>Stat 1 — Plugins Built</label>
+        <input type="number" id="d-stat1" />
+        <label>Stat 2 — Years Coding</label>
+        <input type="number" id="d-stat2" />
+        <label>Stat 3 — Servers Deployed</label>
+        <input type="number" id="d-stat3" />
+      </div>
+
+      <!-- SKILLS TAB -->
+      <div class="dash-panel" id="tab-skills">
+        <div class="dash-list" id="skillsList"></div>
+        <div class="dash-add-row">
+          <input type="text" id="newSkill" placeholder="New skill name" />
+          <button class="btn-add" id="addSkillBtn">+ Add</button>
+        </div>
+      </div>
+
+      <!-- PROJECTS TAB -->
+      <div class="dash-panel" id="tab-projects">
+        <div class="dash-list" id="projectsList"></div>
+        <button class="btn-add full-width" id="addProjectBtn">+ Add New Project</button>
+      </div>
+
+      <!-- MINECRAFT TAB -->
+      <div class="dash-panel" id="tab-minecraft">
+        <div class="dash-list" id="mcList"></div>
+        <button class="btn-add full-width" id="addMcBtn">+ Add MC Card</button>
+      </div>
+
+      <!-- HOBBIES TAB -->
+      <div class="dash-panel" id="tab-hobbies">
+        <div class="dash-list" id="hobbiesList"></div>
+        <div class="dash-add-row">
+          <input type="text" id="newHobby" placeholder="New hobby" />
+          <button class="btn-add" id="addHobbyBtn">+ Add</button>
+        </div>
+      </div>
+
+      <!-- CONTACT TAB -->
+      <div class="dash-panel" id="tab-contact">
+        <label>Email</label>
+        <input type="text" id="d-email" placeholder="your@email.com" />
+        <label>Discord</label>
+        <input type="text" id="d-discord" placeholder="username#0000" />
+        <label>GitHub</label>
+        <input type="text" id="d-github" placeholder="github.com/username" />
+        <label>YouTube</label>
+        <input type="text" id="d-youtube" placeholder="youtube.com/..." />
+        <label>Portfolio Website</label>
+        <input type="text" id="d-website" placeholder="https://..." />
+      </div>
+
+      <!-- THEME TAB -->
+      <div class="dash-panel" id="tab-theme">
+        <label>Primary Color (Neon Cyan)</label>
+        <input type="color" id="d-color1" value="#00f5ff" />
+        <label>Secondary Color (Purple)</label>
+        <input type="color" id="d-color2" value="#a855f7" />
+        <label>Accent Color (Blue)</label>
+        <input type="color" id="d-color3" value="#3b82f6" />
+        <label>Background Color</label>
+        <input type="color" id="d-bgColor" value="#050a1a" />
+        <button class="btn-save" id="applyThemeBtn">Apply Theme</button>
+      </div>
+
+      <!-- DATA TAB -->
+      <div class="dash-panel" id="tab-data">
+        <p class="dash-info">Export your portfolio data as JSON, import from a file, or reset to defaults.</p>
+        <button class="btn-save" id="exportBtn">⬇ Export JSON</button>
+        <label class="btn-save file-label" for="importFile">⬆ Import JSON</label>
+        <input type="file" id="importFile" accept=".json" style="display:none" />
+        <button class="btn-danger" id="resetBtn">↺ Reset to Defaults</button>
+      </div>
+
+    </div><!-- end dash-body -->
+
+    <div class="dash-footer">
+      <button class="btn-save" id="saveAllBtn">💾 Save All Changes</button>
+    </div>
+  </div><!-- end dashboard -->
+
+  <script src="script.js"></script>
+</body>
+</html>

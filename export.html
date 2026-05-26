@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Logo Exporter — lioryy4398</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0a0a0a;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 32px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00c8ff, #a855f7, #ff2cf7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+    .preview-wrap {
+      background: #111;
+      border: 1px solid rgba(0,200,255,0.2);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .preview-wrap img { border-radius: 12px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .size-btn {
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.3);
+      color: #00c8ff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .size-btn:hover {
+      background: rgba(0,200,255,0.18);
+      box-shadow: 0 0 16px rgba(0,200,255,0.3);
+    }
+    .size-btn.active {
+      background: rgba(0,200,255,0.2);
+      border-color: #00c8ff;
+    }
+    .export-btn {
+      background: linear-gradient(135deg, #00c8ff, #7b2fff);
+      border: none;
+      color: #000;
+      padding: 14px 36px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .export-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .note {
+      font-size: 0.8rem;
+      color: #64748b;
+      text-align: center;
+      max-width: 420px;
+      line-height: 1.6;
+    }
+    .bg-toggle {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .bg-toggle button {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #94a3b8;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .bg-toggle button.active {
+      background: rgba(168,85,247,0.15);
+      border-color: rgba(168,85,247,0.4);
+      color: #c084fc;
+    }
+    canvas { display: none; }
+  </style>
+</head>
+<body>
+
+  <h1>⚡ LIORYY4398 — Logo Exporter</h1>
+
+  <div class="preview-wrap">
+    <img id="preview" src="lioryy4398-logo.svg" width="300" height="300" alt="Logo Preview"/>
+    <div class="bg-toggle">
+      <span>Background:</span>
+      <button id="bgDark" class="active" onclick="setBg('dark')">Dark</button>
+      <button id="bgLight" onclick="setBg('light')">Light</button>
+      <button id="bgTransparent" onclick="setBg('transparent')">Transparent</button>
+    </div>
+  </div>
+
+  <div>
+    <p style="text-align:center;font-size:0.8rem;color:#64748b;margin-bottom:12px;letter-spacing:1px;">SELECT EXPORT SIZE</p>
+    <div class="controls">
+      <button class="size-btn" onclick="setSize(256)">256×256<br/><span style="font-size:0.7rem;opacity:0.7">Discord Avatar</span></button>
+      <button class="size-btn active" onclick="setSize(512)">512×512<br/><span style="font-size:0.7rem;opacity:0.7">YouTube Profile</span></button>
+      <button class="size-btn" onclick="setSize(800)">800×800<br/><span style="font-size:0.7rem;opacity:0.7">High Quality</span></button>
+      <button class="size-btn" onclick="setSize(1024)">1024×1024<br/><span style="font-size:0.7rem;opacity:0.7">Ultra HD</span></button>
+      <button class="size-btn" onclick="setSize(2048)">2048×2048<br/><span style="font-size:0.7rem;opacity:0.7">Print / Max</span></button>
+    </div>
+  </div>
+
+  <button class="export-btn" onclick="exportPNG()">⬇ Export PNG</button>
+
+  <p class="note">
+    Exports a crisp PNG at the selected resolution with your chosen background.
+    Use <strong style="color:#00c8ff">Transparent</strong> for overlays and Discord.
+    Use <strong style="color:#a855f7">Dark</strong> for YouTube profile pictures.
+  </p>
+
+  <canvas id="canvas"></canvas>
+
+  <script>
+    let exportSize = 512;
+    let bgMode = 'dark';
+
+    function setSize(s) {
+      exportSize = s;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    function setBg(mode) {
+      bgMode = mode;
+      document.querySelectorAll('.bg-toggle button').forEach(b => b.classList.remove('active'));
+      document.getElementById('bg' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('active');
+      const preview = document.getElementById('preview');
+      if (mode === 'dark') preview.style.background = '#07051a';
+      else if (mode === 'light') preview.style.background = '#f0f4ff';
+      else preview.style.background = 'transparent';
+    }
+
+    function exportPNG() {
+      const canvas = document.getElementById('canvas');
+      canvas.width = exportSize;
+      canvas.height = exportSize;
+      const ctx = canvas.getContext('2d');
+
+      // Fill background if needed
+      if (bgMode === 'dark') {
+        ctx.fillStyle = '#07051a';
+        ctx.fillRect(0, 0, exportSize, exportSize);
+      } else if (bgMode === 'light') {
+        ctx.fillStyle = '#f0f4ff';
+        ctx.fillRect(0, 0, exportSize, exportSize);
+      }
+      // transparent = no fill
+
+      const img = new Image();
+      img.onload = function() {
+        ctx.drawImage(img, 0, 0, exportSize, exportSize);
+        const link = document.createElement('a');
+        link.download = `lioryy4398-logo-${exportSize}px-${bgMode}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+      // Load SVG as blob to avoid CORS issues
+      fetch('lioryy4398-logo.svg')
+        .then(r => r.text())
+        .then(svgText => {
+          const blob = new Blob([svgText], { type: 'image/svg+xml' });
+          img.src = URL.createObjectURL(blob);
+        });
+    }
+  </script>
+
+</body>
+</html>
